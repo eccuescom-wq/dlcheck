@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: tg-fb-serial-bot
+    env: python
+    plan: free
+    buildCommand: python3 -m pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    autoDeploy: true
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_WEBHOOK_SECRET
+        generateValue: true
+      - key: PAGE_ACCESS_TOKEN
+        sync: false
+      - key: VERIFY_TOKEN
+        sync: false
+      - key: APP_SECRET
+        sync: false
+      - key: GOOGLE_SERVICE_JSON
+        sync: false
+      - key: GOOGLE_SHEET_ID
+        sync: false
+      - key: GOOGLE_SHEET_NAME
+        value: ""
+      - key: CACHE_TTL_SECONDS
+        value: "300"
+      - key: TZ
+        value: Asia/Ho_Chi_Minh

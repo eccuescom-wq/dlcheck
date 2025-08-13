@@ -1,0 +1,7 @@
+fastapi>=0.111.0
+uvicorn>=0.29.0
+httpx>=0.28.0
+python-telegram-bot>=21.11.1,<22
+google-api-python-client>=2.178.0
+google-auth>=2.40.0
+tzdata>=2024.1
